@@ -1,0 +1,11 @@
+Fuentes alojadas en esta carpeta, para que la página no haga peticiones a servidores externos.
+
+- Literata (fuente variable: peso y tamaño óptico), Copyright 2017 The Literata Project Authors.
+  https://github.com/googlefonts/literata
+- Atkinson Hyperlegible, Copyright 2020 Braille Institute of America, Inc.
+  https://github.com/googlefonts/atkinson-hyperlegible
+
+Ambas se distribuyen con la licencia SIL Open Font License, versión 1.1:
+https://openfontlicense.org
+
+Solo se incluyen los subconjuntos latino y latino extendido, en formato WOFF2, tal como los sirve Google Fonts.

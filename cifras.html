@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>En cifras: posibles defectos técnicos en las leyes del BOE</title>
+<meta name="description" content="Gráficos de los posibles defectos técnicos detectados en la legislación española: de qué tipo son, desde cuándo siguen las remisiones y en qué territorios aparecen.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/literata-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <p class="brand"><a href="index.html">Erratas del BOE</a></p>
+  <nav aria-label="Principal">
+    <a href="index.html">Lista de defectos</a>
+    <a href="index.html#metodo">Método y límites</a>
+  </nav>
+</header>
+
+<main class="figures">
+  <h1>Los posibles defectos, en cifras</h1>
+  <p class="caveat"><strong>No des nada por bueno sin comprobarlo.</strong> La lista la ha elaborado un programa con un modelo de lenguaje y ningún jurista la ha revisado. Los gráficos describen lo que el programa ha encontrado, que es solo una parte de los errores que existen. <a href="index.html#metodo">Método y límites</a></p>
+  <p id="error" hidden>No se han podido cargar los datos. Si abriste el fichero directamente, sírvelo desde un servidor local: python -m http.server dentro de la carpeta site.</p>
+
+  <ul class="totals" id="totals"></ul>
+
+  <section class="figure" aria-labelledby="g-tipo">
+    <h2 id="g-tipo">De qué tipo son</h2>
+    <p>Defectos publicados de cada tipo. Pulsa una barra para ver esos casos.</p>
+    <ul class="hbars" id="tipos"></ul>
+  </section>
+
+  <section class="figure" aria-labelledby="g-anio">
+    <h2 id="g-anio">Desde cuándo siguen las remisiones sin corregir</h2>
+    <p>Remisiones a algo derogado o inexistente, según el año desde el que, como mínimo, están así. Pulsa una columna para ver las de ese año.</p>
+    <div class="scroll"><div class="columns" id="anios"></div></div>
+    <p>La fecha la calcula un programa y suele quedarse corta: si el párrafo se retocó después, cuenta desde el retoque. Por eso los años recientes pueden aparecer más altos de lo que son. No mide ningún perjuicio.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="g-terr">
+    <h2 id="g-terr">En qué territorios aparecen</h2>
+    <p>De cada 100 normas analizadas, cuántas tienen al menos un posible defecto. Las comunidades van en orden alfabético.</p>
+    <p><strong>No sirve para decir quién legisla mejor o peor.</strong> Las diferencias pueden deberse a que las normas sean más largas, más antiguas o más modificadas, o a lo que el programa sabe detectar en cada caso.</p>
+    <ul class="hbars" id="territorios"></ul>
+    <p>Al pulsar una barra se abre la lista de ese territorio. Un defecto repetido en varios territorios aparece en ella solo bajo el de su caso principal.</p>
+  </section>
+
+  <p class="source">Fuente: Agencia Estatal Boletín Oficial del Estado, legislación consolidada en datos abiertos. Texto vigente a <span id="corte"></span>.</p>
+</main>
+
+<script src="labels.js"></script>
+<script src="cifras.js"></script>
+</body>
+</html>

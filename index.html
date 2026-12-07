@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Posibles defectos técnicos en las leyes del BOE</title>
+<meta name="description" content="Remisiones a artículos que ya no existen, leyes citadas con la fecha equivocada y numeraciones repetidas en la legislación española, estatal y autonómica, con la cita literal y el enlace al texto oficial.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/literata-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#lista">Ir a la lista de defectos</a>
+
+<header class="top">
+  <p class="brand"><a href="index.html">Erratas del BOE</a></p>
+  <nav aria-label="Principal">
+    <a href="cifras.html">En cifras</a>
+    <a href="#metodo">Método y límites</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="titulo">
+    <div class="hero-text">
+      <h1 id="titulo">Posibles defectos técnicos en las leyes del BOE</h1>
+      <p class="lede">Remisiones a artículos que ya no existen, leyes citadas con la fecha equivocada, numeraciones repetidas, en las leyes del Estado y de las 17 comunidades autónomas. Cada defecto lleva la cita literal y un enlace al texto oficial.</p>
+      <p class="caveat"><strong>No des nada por bueno sin comprobarlo.</strong> La lista la ha elaborado un programa con un modelo de lenguaje y ningún jurista la ha revisado: puede contener errores. <a href="#metodo">Método y límites</a></p>
+    </div>
+
+    <figure class="specimen" id="specimen" aria-live="polite">
+      <blockquote class="passage"><p id="sp-quote"></p></blockquote>
+      <figcaption class="margin-note">
+        <p id="sp-note"></p>
+        <p class="sp-source"><a id="sp-link" href="#" target="_blank" rel="noopener"></a></p>
+      </figcaption>
+    </figure>
+    <p class="specimen-actions"><button type="button" id="sp-next" class="quiet">Ver otro ejemplo</button></p>
+  </section>
+
+  <div class="layout">
+    <aside class="rail" aria-label="Filtros">
+      <details id="filters" open>
+        <summary>Filtrar y buscar</summary>
+
+        <div class="field">
+          <label for="q">Buscar por norma o texto</label>
+          <input id="q" type="search" autocomplete="off" placeholder="Código Civil, «artículo 954»…">
+        </div>
+
+        <div class="field">
+          <label for="amb">Estado o comunidad</label>
+          <select id="amb"></select>
+        </div>
+
+        <div class="field">
+          <span class="label" id="cat-label">Tipo de defecto</span>
+          <div class="bars" id="cats" role="group" aria-labelledby="cat-label"></div>
+        </div>
+
+        <div class="field">
+          <label for="sub">Detalle</label>
+          <select id="sub"></select>
+        </div>
+
+        <div class="field">
+          <span class="label" id="sev-label">Gravedad</span>
+          <div class="seg" id="sev" role="group" aria-labelledby="sev-label"></div>
+        </div>
+
+        <div class="field">
+          <label for="anio">Remisión sin corregir desde</label>
+          <select id="anio"></select>
+        </div>
+
+        <div class="field">
+          <label for="sort">Ordenar por</label>
+          <select id="sort">
+            <option value="sev">Gravedad</option>
+            <option value="norm">Norma, de la A a la Z</option>
+            <option value="id">Número de defecto</option>
+          </select>
+        </div>
+      </details>
+    </aside>
+
+    <section class="results" id="resultados" aria-labelledby="res-title">
+      <div class="results-head">
+        <h2 id="res-title">Defectos</h2>
+        <p id="count" role="status"></p>
+        <button type="button" id="reset" class="quiet" hidden>Quitar filtros</button>
+      </div>
+      <p class="downloads">Descargar todos los datos: <a href="defectos.csv" download>CSV</a> · <a href="defectos.json" download>JSON</a>. Sin revisión de un jurista.</p>
+      <ol id="lista" class="entries"></ol>
+      <p class="more"><button type="button" id="more" hidden></button></p>
+    </section>
+  </div>
+
+  <section class="method" id="metodo" aria-labelledby="metodo-t">
+    <h2 id="metodo-t">Cómo se ha hecho y qué límites tiene</h2>
+
+    <p>Esto es una lista de <em>posibles</em> defectos técnicos, no una opinión jurídica. Ninguna ley «está mal» por aparecer aquí: se señalan incoherencias formales que se comprueban leyendo el texto. Puede haber una explicación que el programa no vio. Hace falta la revisión de un jurista antes de dar por bueno cualquier caso.</p>
+
+    <h3>Cómo se encontraron</h3>
+    <p>Unos programas leen el texto consolidado vigente de 1.250 normas estatales con rango de ley y de 3.177 normas autonómicas (leyes, decretos-ley y decretos legislativos de las 17 comunidades) y localizan candidatos. Un modelo de lenguaje (Claude) los revisa y, en una segunda pasada independiente, intenta refutarlos contra el texto oficial. Solo se publican los que resisten esa segunda pasada.</p>
+
+    <h3>Qué no puedes dar por hecho</h3>
+    <ul>
+      <li><strong>Ningún jurista los ha revisado.</strong> Una persona sin formación jurídica comprobó a mano dos muestras aleatorias de 40 defectos contra el texto del BOE.
+        <br>En la estatal, 36 eran correctos, 2 falsos positivos y 2 se retiraron por dudosos.
+        <br>En la autonómica, 38 se dan por correctos y 2 eran falsos positivos. En 3 de esos 38 la persona revisora había marcado «no» o «duda», y se mantienen tras una segunda comprobación hecha por Claude; la explicación figura en cada uno.
+        <br>Los fallos del programa que causaron los falsos positivos se corrigieron y se retiraron los demás hallazgos afectados.</li>
+      <li><strong>La gravedad es orientativa.</strong> La asigna el modelo de lenguaje con un criterio muy simple y no mide si el defecto ha causado algún perjuicio.</li>
+      <li><strong>Puede haber normas o artículos que ya no estén en vigor.</strong> Se retiraron los casos detectados a partir de las derogaciones que anota el BOE, según la lectura de Claude, sin comprobación de una persona. Quedan casos dudosos o que no se pudieron comprobar, y pueden escaparse otros.</li>
+      <li><strong>No es una lista completa.</strong> Al compararla con las correcciones de errores que publicó el BOE sobre las normas estatales, los detectores señalan 13 de 200 erratas dentro de su alcance (un 6 %). En las autonómicas no se ha hecho esa medición. Lo que ves es una parte pequeña de lo que existe.</li>
+      <li><strong>Los grupos se comprueban por muestreo.</strong> Cuando un mismo defecto se repite en muchas normas, se verifica un caso y unas pocas ubicaciones más, y el veredicto se extiende a todo el grupo. Las ubicaciones restantes se listan en cada entrada, pero no se leyeron una a una.</li>
+      <li><strong>Hay casos dudosos que no se muestran.</strong> 72 hallazgos estatales y 66 autonómicos quedaron sin decidir por falta de información y se han dejado fuera.</li>
+      <li><strong>Las contradicciones entre artículos no se han buscado en todo el corpus</strong>, por su coste. Las definiciones duplicadas y las remisiones circulares se revisaron en las normas estatales y no dieron ningún defecto; en las autonómicas no se han buscado.</li>
+      <li><strong>En las normas autonómicas hay citas sin comprobar.</strong> Un mismo número de ley puede existir en el Estado y en una comunidad: si la cita no permite saber a cuál se refiere, no se evalúa. Tampoco las dirigidas a normas que el BOE no consolida.</li>
+    </ul>
+
+    <h3 id="persistencia">Cuánto tiempo llevan sin corregirse las remisiones</h3>
+    <p>De los <span data-meta="persistencia.total"></span> defectos que son remisiones a algo derogado o inexistente, se han podido fechar <span data-meta="persistencia.con_fecha"></span>. La mitad lleva así al menos <span data-meta="persistencia.mediana"></span> años; el <span data-meta="persistencia.pct5"></span>&nbsp;%, al menos 5, y el <span data-meta="persistencia.pct10"></span>&nbsp;%, al menos 10.</p>
+    <p><strong>No mide ningún perjuicio:</strong> una remisión puede llevar años así sin causar problemas, porque se entiende a qué se refería o porque otra norma cubre el caso. Las fechas las calcula un programa, sin revisión de un jurista, y suelen quedarse cortas: si el párrafo se retocó después, se cuenta desde el retoque.</p>
+
+    <h3>Qué se deja fuera</h3>
+    <p>Interpretaciones discutibles, valoraciones políticas, organismos con nombre antiguo, disposiciones transitorias que ya no tienen efecto, cantidades en pesetas, anexos y tablas.</p>
+
+    <h3>Si ves un error</h3>
+    <p>Cada entrada tiene el enlace «¿Es un error o no?», que abre una incidencia ya rellena para confirmar el caso, descartarlo o avisar de que ya está corregido. Se necesita una cuenta de GitHub y lo que escribas será público. Todas están en las <a href="https://github.com/erratasdelboe/erratasdelboe.github.io/issues">incidencias del repositorio del proyecto</a>.</p>
+
+    <p class="source">Fuente: Agencia Estatal Boletín Oficial del Estado, legislación consolidada en datos abiertos. Texto vigente a <span data-meta="corte"></span>.</p>
+  </section>
+</main>
+
+<script src="labels.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
