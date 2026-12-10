@@ -16,7 +16,7 @@ confirmarla, descartarla o avisar de que ya está corregida.
 ## Datos
 
 [defectos.csv](defectos.csv) y [defectos.json](defectos.json): una fila por ubicación, con la cita literal.
-Versión fechada y citable (CC BY 4.0): <https://doi.org/10.5281/zenodo.25066458>.
+Versión fechada y citable (CC BY 4.0): <https://doi.org/10.5281/zenodo.25066457> (todas las versiones).
 El método y los límites se explican en la web.
 
 ## Fuente y licencias
