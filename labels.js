@@ -32,5 +32,7 @@ const SUBCATEGORIES = {
   numeracion_letras_salto: "Letras con un salto",
   numeracion_letras_desorden: "Letras desordenadas",
   disposicion_unica_y_numerada: "Disposición «única» que lleva número",
+  numeracion_ordinales_repetido: "Ordinales repetidos",
   numeracion_ordinales_salto: "Ordinales con un salto",
+  numeracion_ordinales_desorden: "Ordinales desordenados",
 };

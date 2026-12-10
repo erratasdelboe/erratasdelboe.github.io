@@ -332,10 +332,12 @@ input[type="search"]::placeholder { color: #6a7580; }
 .hbars .n { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink-soft); }
 .hbars li.apart { padding-bottom: .5rem; margin-bottom: .5rem; border-bottom: 1px solid var(--rule); }
 
+.chart { position: relative; padding-left: 2.5rem; }
+.chart .axis { position: absolute; left: 0; top: 2rem; width: 2.5rem; height: 17rem; font-family: var(--sans); font-size: .85rem; color: var(--ink-soft); }
+.chart .axis span { position: absolute; right: .5rem; transform: translateY(50%); line-height: 1; }
 .scroll { overflow-x: auto; }
-.columns { position: relative; min-width: 36rem; height: 17rem; margin: 2rem 0 2.2rem 2.5rem; font-family: var(--sans); font-size: .85rem; }
+.columns { position: relative; min-width: 36rem; height: 17rem; margin: 2rem 0 2.2rem; font-family: var(--sans); font-size: .85rem; }
 .columns .grid { position: absolute; left: 0; right: 0; border-top: 1px solid var(--rule); }
-.columns .grid span { position: absolute; right: calc(100% + .5rem); top: -.7em; color: var(--ink-soft); }
 .columns .set { position: absolute; inset: 0; display: flex; gap: 2px; }
 .columns .col { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; background: none; }
 .columns a.col:hover, .columns a.col:focus-visible { background: var(--paper-deep); }

@@ -59,8 +59,10 @@ function years(items, cutoff) {
   const chart = $("anios");
   const tip = el("div", { class: "tip", "aria-hidden": "true" });
   tip.hidden = true;
+  // las líneas se desplazan con las columnas; las cifras del eje quedan fijas a la izquierda
   for (let v = 0; v <= top; v += step) {
-    chart.append(el("div", { class: "grid", style: `bottom:${(v / top) * 100}%` }, el("span", { text: String(v) })));
+    chart.append(el("div", { class: "grid", style: `bottom:${(v / top) * 100}%` }));
+    $("eje").append(el("span", { style: `bottom:${(v / top) * 100}%`, text: String(v) }));
   }
   const set = el("div", { class: "set" });
   for (const [year, n] of all) {
@@ -87,6 +89,16 @@ function years(items, cutoff) {
     set.append(col);
   }
   chart.append(set, tip);
+  // rótulos de año cada 5, 10 o 20 años, los que quepan sin montarse
+  const labels = [...set.querySelectorAll(".year")];
+  const wide = Math.max(...labels.map((l) => l.offsetWidth)) + 12;
+  const space = () => {
+    const room = set.clientWidth / all.length;
+    const every = [5, 10, 20, 25, 50].find((s) => s * room >= wide) || 50;
+    for (const l of labels) l.hidden = +l.textContent % every !== 0;
+  };
+  space();
+  new ResizeObserver(space).observe(set);
   chart.parentElement.scrollLeft = chart.parentElement.scrollWidth; // en el móvil, empezar por los años con más casos
 }
 
