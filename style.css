@@ -201,7 +201,13 @@ button.quiet[hidden] { display: none; }
   max-width: 78rem; margin: 0 auto; padding: 1rem 1.5rem 3rem;
   display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); gap: 3rem; align-items: start;
 }
-.rail { position: sticky; top: 1rem; font-family: var(--sans); font-size: .98rem; }
+/* Los filtros acompañan a la lista; si no caben en la ventana, tienen su propio desplazamiento.
+   El relleno lateral evita que se corte el contorno del foco. */
+.rail {
+  position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent; margin: 0 -.5rem; padding: 0 .5rem;
+  font-family: var(--sans); font-size: .98rem;
+}
 .rail summary {
   font-weight: 700; font-size: 1.05rem; cursor: default; list-style: none; margin-bottom: 1rem;
   padding-bottom: .6rem; border-bottom: 1px solid var(--rule);
@@ -363,7 +369,7 @@ input[type="search"]::placeholder { color: #6a7580; }
 /* Pantallas estrechas */
 @media (max-width: 62rem) {
   .layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .rail { position: static; }
+  .rail { position: static; max-height: none; overflow: visible; margin: 0; padding: 0; }
   .rail summary { cursor: pointer; border-bottom: 1px solid var(--ink); }
   .rail details:not([open]) summary { margin-bottom: 0; }
   .specimen { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
