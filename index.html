@@ -8,6 +8,7 @@
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/literata-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/atom+xml" title="Erratas del BOE: novedades" href="novedades.xml">
 </head>
 <body>
 
@@ -17,6 +18,7 @@
   <p class="brand"><a href="index.html">Erratas del BOE</a></p>
   <nav aria-label="Principal">
     <a href="cifras.html">En cifras</a>
+    <a href="#novedades">Novedades</a>
     <a href="#metodo">Método y límites</a>
   </nav>
 </header>
@@ -96,6 +98,12 @@
       <p class="more"><button type="button" id="more" hidden></button></p>
     </section>
   </div>
+
+  <section class="method news" id="novedades" aria-labelledby="novedades-t">
+    <h2 id="novedades-t">Novedades</h2>
+    <p>Qué defectos han entrado en la lista y cuáles han salido en cada actualización. Que un defecto salga no significa que se haya corregido: el motivo figura en cada caso. Puedes seguirlas con un lector de noticias: <a href="novedades.xml">feed Atom</a>.</p>
+    <div id="news-list"></div>
+  </section>
 
   <section class="method" id="metodo" aria-labelledby="metodo-t">
     <h2 id="metodo-t">Cómo se ha hecho y qué límites tiene</h2>

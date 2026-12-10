@@ -327,8 +327,58 @@ function goToHash() {
 // Al llegar desde otra página, el navegador salta a la sección antes de que la lista exista y esta
 // la empuja hacia abajo al pintarse: hay que volver a colocarla.
 function showSection() {
-  if (["#resultados", "#metodo", "#persistencia"].includes(location.hash)) {
+  if (["#resultados", "#novedades", "#metodo", "#persistencia"].includes(location.hash)) {
     $(location.hash.slice(1)).scrollIntoView({ block: "start", behavior: "instant" });
+  }
+}
+
+/* ---------- Novedades ---------- */
+
+const NEWS_SHOWN = 6;  // entradas visibles
+const NEWS_ITEMS = 8;  // defectos por entrada y sentido
+
+function formatDay(d) {
+  return formatCutoff(d.replaceAll("-", ""));
+}
+
+function newsEntry(e) {
+  const box = el("article", { class: "news-entry" }, el("h3", { text: formatDay(e.fecha) }));
+  if (e.inicial) {
+    box.append(el("p", { text: `Primera versión de la lista: ${fmt.format(e.defectos)} posibles defectos.` }));
+    return box;
+  }
+  box.append(el("p", { text: `${fmt.format(e.n_altas)} ${e.n_altas === 1 ? "defecto nuevo" : "defectos nuevos"} y ` +
+    `${fmt.format(e.n_bajas)} ${e.n_bajas === 1 ? "retirado" : "retirados"}; en total, ${fmt.format(e.defectos)}. ` +
+    `Ubicaciones nuevas: ${fmt.format(e.ubicaciones_nuevas)}; retiradas: ${fmt.format(e.ubicaciones_retiradas)}. ` +
+    `Texto vigente a ${formatCutoff(e.corte)}.` }));
+  const live = new Set(items.map((i) => i.id));
+  if (e.altas.length) {
+    const ul = el("ul");
+    for (const a of e.altas.slice(0, NEWS_ITEMS)) {
+      const label = `${a.n} · ${a.p} (${(SUBCATEGORIES[a.s] || a.s).toLowerCase()})`;
+      ul.append(el("li", {}, live.has(a.id) ? el("a", { href: `#d${a.id}`, text: label }) : label));
+    }
+    if (e.n_altas > NEWS_ITEMS) ul.append(el("li", { class: "news-more", text: `… y ${fmt.format(e.n_altas - NEWS_ITEMS)} más` }));
+    box.append(el("p", { class: "news-label", text: "Entran" }), ul);
+  }
+  if (e.bajas.length) {
+    const ul = el("ul");
+    for (const b of e.bajas.slice(0, NEWS_ITEMS)) ul.append(el("li", { text: `${b.n} · ${b.p} (${(SUBCATEGORIES[b.s] || b.s).toLowerCase()}): ${b.motivo}.` }));
+    if (e.n_bajas > NEWS_ITEMS) ul.append(el("li", { class: "news-more", text: `… y ${fmt.format(e.n_bajas - NEWS_ITEMS)} más` }));
+    box.append(el("p", { class: "news-label", text: "Salen" }), ul);
+  }
+  return box;
+}
+
+async function loadNews() {
+  const list = $("news-list");
+  try {
+    const res = await fetch("novedades.json");
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    list.replaceChildren(...data.entradas.slice(0, NEWS_SHOWN).map(newsEntry));
+  } catch (err) {
+    list.replaceChildren(el("p", { text: "No se han podido cargar las novedades." }));
   }
 }
 
@@ -386,6 +436,7 @@ async function main() {
     buildYearOptions();
     readUrl();
     apply();
+    await loadNews();
     goToHash();
     showSection();
     document.fonts.ready.then(showSection); // las fuentes cambian la altura de las entradas
