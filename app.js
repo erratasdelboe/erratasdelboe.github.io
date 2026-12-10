@@ -102,18 +102,21 @@ function buildSeverityChips() {
 }
 
 const REGIONAL = "autonomicas"; // todas las comunidades a la vez
-const inScope = (i) => !state.amb || (state.amb === REGIONAL ? i.t !== "Estado" : i.t === state.amb);
+const REGULATIONS = "Reglamentos del Estado"; // Reales Decretos: no son una comunidad
+const isRegion = (t) => t !== "Estado" && t !== REGULATIONS;
+const inScope = (i) => !state.amb || (state.amb === REGIONAL ? isRegion(i.t) : i.t === state.amb);
 
 function buildScopeOptions() {
   const counts = new Map();
   for (const i of items) counts.set(i.t, (counts.get(i.t) || 0) + 1);
   const state_ = counts.get("Estado") || 0;
   const option = (value, text, n) => el("option", { value, text: `${text} (${fmt.format(n)})` });
-  const regions = [...counts].filter(([t]) => t !== "Estado").sort((a, b) => a[0].localeCompare(b[0], "es"));
+  const regions = [...counts].filter(([t]) => isRegion(t)).sort((a, b) => a[0].localeCompare(b[0], "es"));
   $("amb").replaceChildren(
     el("option", { value: "", text: "Todo" }),
     option("Estado", "Estado", state_),
-    option(REGIONAL, "Todas las comunidades", items.length - state_),
+    option(REGULATIONS, "Reglamentos del Estado (Reales Decretos)", counts.get(REGULATIONS) || 0),
+    option(REGIONAL, "Todas las comunidades", items.length - state_ - (counts.get(REGULATIONS) || 0)),
     el("optgroup", { label: "Por comunidad" }, ...regions.map(([t, n]) => option(t, t, n))),
   );
 }

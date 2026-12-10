@@ -25,7 +25,7 @@
   <section class="hero" aria-labelledby="titulo">
     <div class="hero-text">
       <h1 id="titulo">Posibles defectos técnicos en las leyes del BOE</h1>
-      <p class="lede">Remisiones a artículos que ya no existen, leyes citadas con la fecha equivocada, numeraciones repetidas, en las leyes del Estado y de las 17 comunidades autónomas. Cada defecto lleva la cita literal y un enlace al texto oficial.</p>
+      <p class="lede">Remisiones a artículos que ya no existen, leyes citadas con la fecha equivocada, numeraciones repetidas, en las leyes del Estado, en sus Reales Decretos y en las leyes de las 17 comunidades autónomas. Cada defecto lleva la cita literal y un enlace al texto oficial.</p>
       <p class="caveat"><strong>No des nada por bueno sin comprobarlo.</strong> La lista la ha elaborado un programa con un modelo de lenguaje y ningún jurista la ha revisado: puede contener errores. <a href="#metodo">Método y límites</a></p>
     </div>
 
@@ -103,7 +103,7 @@
     <p>Esto es una lista de <em>posibles</em> defectos técnicos, no una opinión jurídica. Ninguna ley «está mal» por aparecer aquí: se señalan incoherencias formales que se comprueban leyendo el texto. Puede haber una explicación que el programa no vio. Hace falta la revisión de un jurista antes de dar por bueno cualquier caso.</p>
 
     <h3>Cómo se encontraron</h3>
-    <p>Unos programas leen el texto consolidado vigente de 1.250 normas estatales con rango de ley y de 3.177 normas autonómicas (leyes, decretos-ley y decretos legislativos de las 17 comunidades) y localizan candidatos. Un modelo de lenguaje (Claude) los revisa y, en una segunda pasada independiente, intenta refutarlos contra el texto oficial. Solo se publican los que resisten esa segunda pasada.</p>
+    <p>Unos programas leen el texto consolidado vigente de 1.250 normas estatales con rango de ley y de 3.177 normas autonómicas (leyes, decretos-ley y decretos legislativos de las 17 comunidades), más 2.738 Reales Decretos y localizan candidatos. Un modelo de lenguaje (Claude) los revisa y, en una segunda pasada independiente, intenta refutarlos contra el texto oficial. Solo se publican los que resisten esa segunda pasada.</p>
 
     <h3>Qué no puedes dar por hecho</h3>
     <ul>
@@ -117,6 +117,7 @@
       <li><strong>Los grupos se comprueban por muestreo.</strong> Cuando un mismo defecto se repite en muchas normas, se verifica un caso y unas pocas ubicaciones más, y el veredicto se extiende a todo el grupo. Las ubicaciones restantes se listan en cada entrada, pero no se leyeron una a una.</li>
       <li><strong>Hay casos dudosos que no se muestran.</strong> 72 hallazgos estatales y 66 autonómicos quedaron sin decidir por falta de información y se han dejado fuera.</li>
       <li><strong>Las contradicciones entre artículos no se han buscado en todo el corpus</strong>, por su coste. Las definiciones duplicadas y las remisiones circulares se revisaron en las normas estatales y no dieron ningún defecto; en las autonómicas no se han buscado.</li>
+      <li><strong>Los Reales Decretos son un ámbito más reciente.</strong> Se añadieron después y sus detectores se han ajustado con menos muestras; en ellos se publican solo los defectos que resistieron la segunda pasada. Los de este territorio deben comprobarse con especial cuidado.</li>
       <li><strong>En las normas autonómicas hay citas sin comprobar.</strong> Un mismo número de ley puede existir en el Estado y en una comunidad: si la cita no permite saber a cuál se refiere, no se evalúa. Tampoco las dirigidas a normas que el BOE no consolida.</li>
     </ul>
 

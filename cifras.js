@@ -94,7 +94,7 @@ function territories(list) {
   const share = (x) => (100 * x.afectadas) / x.normas;
   const rows = list.map((x) => ({
     label: x.t, value: share(x), text: `${one.format(share(x))} (${fmt.format(x.afectadas)} de ${fmt.format(x.normas)})`,
-    href: x.afectadas ? listUrl("t", x.t) : null, apart: x.t === "Estado",
+    href: x.afectadas ? listUrl("t", x.t) : null, apart: x.t === "Estado" || x.t === "Reglamentos del Estado",
   }));
   hbars("territorios", rows, Math.max(...rows.map((r) => r.value)));
 }
